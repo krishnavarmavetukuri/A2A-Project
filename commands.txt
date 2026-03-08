@@ -1,0 +1,75 @@
+# initialize project
+uv init .
+
+# create folders
+mkdir mark_agent
+mkdir elon_agent
+mkdir jeff_agent
+
+
+# install main dependencies
+uv add langgraph langchain-google-genai langchain_core python_dotenv a2a-sdk uvicorn
+
+# server dependencies
+uv add starlette sse-starlette
+
+# langchain
+uv add langchain
+
+
+# create .env file with "GOOGLE_API_KEY=your_google_api_key_here"
+
+
+# run Jeff agent
+run in cmd 1
+uv run jeff_agent/__main__.py
+
+to test run in cmd 2 
+# test Jeff agent
+curl http://localhost:10004/.well-known/agent-card.json
+
+
+
+# install CrewAI with Gemini
+uv add "crewai[google-genai]"
+
+
+# install Google ADK and dotenv
+uv add google-adk python-dotenv
+
+# run Mark agent
+run in cmd 2
+uv run mark_agent/__main__.py
+
+# test Mark agent
+to test run in cmd 3
+curl http://localhost:10005/.well-known/agent-card.json
+
+
+uv add nest_asyncio
+
+# run ADK web interface
+run in cmd 3
+uv run adk web
+
+
+Hi
+
+Are you connected to any Remote Agents?
+
+Is Mark available on 2026-11-11?
+
+Is Jeff available on 2026-11-11?
+
+
+List badminton court availability for 2026-11-11.
+
+Book a badminton court on "2026-11-11" at 09:00 for Mark and Jeff.
+
+Ask Mark and Jeff if they are available on "2026-11-11" and book a badminton court if both are free.
+
+Book a Badminton Game with Mark and Jeff in the Next Days? Are Both of them Available on 11th November 2026
+
+
+
+
